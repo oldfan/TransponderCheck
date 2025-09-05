@@ -1,0 +1,25 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36327.8 d17.14
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RCHourglassTransponderCheck", "RCHourglassTransponderCheck\RCHourglassTransponderCheck.csproj", "{BF70A3D3-B53C-45AC-BC3E-09A27FE9697D}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{BF70A3D3-B53C-45AC-BC3E-09A27FE9697D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{BF70A3D3-B53C-45AC-BC3E-09A27FE9697D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{BF70A3D3-B53C-45AC-BC3E-09A27FE9697D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{BF70A3D3-B53C-45AC-BC3E-09A27FE9697D}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {AB0B19FD-3CBA-4304-9BB1-45D750CB6973}
+	EndGlobalSection
+EndGlobal
