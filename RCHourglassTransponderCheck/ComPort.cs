@@ -53,6 +53,7 @@ namespace RCHourglassTransponderCheck
 
         }
         public int itemcount = 0;
+        int j = 0;
         // 處理序列埠接收資料的事件
         private void DataReceivedHandler(object sender, SerialDataReceivedEventArgs e)
         {
@@ -69,21 +70,42 @@ namespace RCHourglassTransponderCheck
                     itemcount=1;
                     // 使用 NewLine 分割資料
                     var lines = _rxBuffer.Split("\r\n" );
-
+                    string outnum = "";
                     // 處理完整的行 (除了最後一行)
                     for (int i = 0; i < lines.Length - 1; i++)
                     {
                         string line = lines[i];
                         if (!string.IsNullOrWhiteSpace(line))
                         {
-                            rxTimes.AddLast(new MainWindow.rxTime 
-                            {                                 
-                                //time = line.Split('\t').ElementAtOrDefault(1), id = itemcount.ToString()+" "+ line
-                                time = line.Split('\t').ElementAtOrDefault(1), id = line
+                            bool t = false;
+                            string id = line.Split('\t').ElementAtOrDefault(0);
+                            if (id.Length != 24 )
+                            {
+                                continue;
+                            }
+                            
+                            t=TransponderEncoding.decodeRC3TelegramWithCRC(TransponderEncoding.HexStringToBytes(id), out uint a, out uint b, out byte f);
+                            if (!t)
+                            {
+                                outnum=a.ToString()+"❌";
+                            }
+                            else
+                            {
+                                outnum=a.ToString();
+                            }
+                            rxTimes.AddLast(new MainWindow.rxTime
+                            {
+                                counter =j,
+                                time = line.Split('\t').ElementAtOrDefault(1),
+                                id = id,
+                                charlen = line.Split('\t').ElementAtOrDefault(0).Length,
+                                idOk = outnum
+
                             });
+                            j++;
                             itemcount++;
                             // 處理您的資料邏輯
-                            if (IsContinue)ProcessReceivedLine(line);
+                           // if (IsContinue)ProcessReceivedLine(line);
                         }
                     }
 
@@ -93,8 +115,12 @@ namespace RCHourglassTransponderCheck
                     {
                        _rxBuffer = lines[lines.Length - 1];
                     }
-                    //_rxBuffer = "";
-                    Thread.Sleep(200);
+                    else
+                    {
+                        _rxBuffer = "";
+                    }
+                        //_rxBuffer = "";
+                        //Thread.Sleep(200);
                 }
             }
             catch (Exception ex)
@@ -114,11 +140,11 @@ namespace RCHourglassTransponderCheck
                 {
                     RxList.Add(parts[0]);
                     // 在這裡可以加入計數或停止邏輯
-                    if (RxList.Count >= 1000)
+                    if (RxList.Count >= 4000)
                     {
                         // 達到指定數量後停止
                         IsContinue=false;
-                       // Console.WriteLine("已接收超過 1000 筆資料，即將停止。");
+                       // Console.WriteLine("已接收超過 10000 筆資料，即將停止。");
                         Dispose();
                     }
                 }

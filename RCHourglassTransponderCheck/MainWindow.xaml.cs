@@ -26,7 +26,11 @@ namespace RCHourglassTransponderCheck
         {
             InitializeComponent();
             addportname();
-           // iditem.DataContext = idLists;
+            
+           var t =TransponderEncoding.GetPoly(TransponderEncoding.HexStringToBytes("FC0ABF4AB24C95DB77D617B3"));
+        
+
+            // iditem.DataContext = idLists;
         }
 
 
@@ -64,32 +68,38 @@ namespace RCHourglassTransponderCheck
             string[] s = comport.Text.Split('-');
             cp = new ComPort(s[0]);
             cp.IsContinue = true;
-            
+
             //cp.RxList.Clear();
-            
+            int i = 0;
             while (cp.IsContinue)
-            {
-               Thread.Sleep(500);               
+            {               
+                i++;
+                if (i > 1) cp.IsContinue = false;
+                Thread.Sleep(5000);
             }
             //count.Content = cp.RxList.Distinct().Count().ToString()+"/"+cp.RxList.Count.ToString();
-            string a = cp.RxList.Distinct().Count().ToString();
-            string b = cp.RxList.Count.ToString();
+            var rxTimesSnapshot = cp.rxTimes.ToList();
+            string a = rxTimesSnapshot.Select(x => x.id).Distinct().Count().ToString();
+            string b = rxTimesSnapshot.Count.ToString();
             IdList idList = new IdList();
             idLists.Clear();
-            foreach (string id in cp.RxList.Distinct())
+            List<string> rxlist = new List<string>();
+            
+
+            foreach (string id in rxTimesSnapshot.Select(x => x.id).Distinct())
             {
                 idList.id = id;
-                idList.counter = cp.RxList.Where(x => x == id).Count();
+                idList.counter = rxTimesSnapshot.Where(x => x.id == id).Count();
                 idLists.Add(new IdList
                 {
-                   id = id,
-                   counter = cp.RxList.Where(x => x == id).Count()
-                }
-                );          
+                    id = id,
+                    counter = rxTimesSnapshot.Where(x => x.id == id).Count()
+                });
                 idList = new IdList();
             }
+            
             iditem.DataContext = idLists;
-            rxitems.DataContext = cp.rxTimes;
+            rxitems.DataContext = cp.rxTimes.ToList();
             iditem.Items.SortDescriptions.Add(new System.ComponentModel.SortDescription("counter", System.ComponentModel.ListSortDirection.Descending));
             
             iditem.Items.Refresh();
@@ -107,8 +117,11 @@ namespace RCHourglassTransponderCheck
         }
         public class rxTime
         {
+            public int counter { get; set; } 
             public string id { get; set; }
+            public int charlen { get; set; }
             public string time { get; set; }
+            public string idOk { get; set; }
         }
     }
 }

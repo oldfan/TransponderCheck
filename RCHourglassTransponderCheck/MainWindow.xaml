@@ -6,22 +6,25 @@
         xmlns:local="clr-namespace:RCHourglassTransponderCheck"
         mc:Ignorable="d"
         Title="RX ID Check
-        " Height="879" Width="633">
+        " Height="879" Width="389">
     <Grid Background="#FFCAC4C4" Margin="10,0,10,0">
         <ComboBox x:Name="comport" HorizontalAlignment="Left" Margin="58,18,0,0" VerticalAlignment="Top" Width="92" Height="23" SelectionChanged="comport1_SelectionChanged"/>
         <Button Content="↻" HorizontalAlignment="Left" Margin="27,16,0,0" VerticalAlignment="Top" Width="26" Height="25" FontSize="20" BorderThickness="1,2,1,1" Padding="1,-2,1,1" Click="reportname" Background="#FF96DDE5" BorderBrush="#FF8686ED"/>
-        <Button Content="Test" Margin="177,16,360,0" VerticalAlignment="Top" Height="31" Click="Button_Click"/>
-        <Label Content="" Name="count" HorizontalAlignment="Left" Margin="418,11,0,0" VerticalAlignment="Top" FontSize="20"/>
-        <DataGrid x:Name="iditem" ItemsSource="{Binding}"  Margin="0,52,0,472"  AutoGenerateColumns="False">
+        <Button Content="Test" Margin="177,16,0,0" VerticalAlignment="Top" Height="31" Click="Button_Click" HorizontalAlignment="Left" Width="65"/>
+        <Label Content="" Name="count" HorizontalAlignment="Left" Margin="281,8,0,0" VerticalAlignment="Top" FontSize="20"/>
+        <DataGrid x:Name="iditem" ItemsSource="{Binding}"  Margin="0,52,0,0"  AutoGenerateColumns="False" Height="358" VerticalAlignment="Top">
             <DataGrid.Columns>
                 <DataGridTextColumn Header="ID"  Binding="{Binding id}" Width="*"/>
-                <DataGridTextColumn Header="Counter" IsReadOnly="True"  CanUserSort="False"  Binding="{Binding counter}" Width="*"/>
+                <DataGridTextColumn Header="Counter" IsReadOnly="True"    Binding="{Binding counter}" Width="*"/>
             </DataGrid.Columns>
         </DataGrid>
         <DataGrid x:Name="rxitems" ItemsSource="{Binding}"  Margin="0,415,0,13"  AutoGenerateColumns="False">
             <DataGrid.Columns>
+                <DataGridTextColumn Header="Count" IsReadOnly="True" Binding="{Binding counter}" Width="*"/>
                 <DataGridTextColumn Header="ID" IsReadOnly="True" Binding="{Binding id}" Width="*"/>
-                
+                <DataGridTextColumn Header="Time" IsReadOnly="True" Binding="{Binding time}" Width="*"/>
+                <DataGridTextColumn Header="Ok" IsReadOnly="True" Binding="{Binding idOk}" Width="*"/>
+
             </DataGrid.Columns>
         </DataGrid>
 
